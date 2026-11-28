@@ -1,0 +1,34 @@
+<div class="cp-form">
+  <label class="cp-field cp-field--block"><span>{{localize "CBR.Roll.goal"}}</span>
+    <input type="text" name="goal" value="{{goal}}" placeholder="{{localize 'CBR.Call.goalHint'}}"></label>
+  <label class="cp-field cp-field--block"><span>{{localize "CBR.Call.who"}}</span>
+    <select name="actors" multiple size="4">{{#each actors}}<option value="{{id}}">{{name}}</option>{{/each}}</select></label>
+  <div class="cp-form__row">
+    <label class="cp-field cp-field--grow"><span>{{localize "CBR.Approach.label"}}</span>
+      <select name="approach"><option value="">{{localize "CBR.Call.playerChoice"}}</option>{{#each approaches}}<option value="{{key}}">{{label}}</option>{{/each}}</select></label>
+    <label class="cp-field cp-field--grow"><span>{{localize "CBR.Skill.label"}}</span>
+      <select name="skill"><option value="">{{localize "CBR.Call.playerChoice"}}</option>{{#each skills}}<option value="{{key}}">{{label}}</option>{{/each}}</select></label>
+  </div>
+  <fieldset class="cp-levels">
+    <legend>{{localize "CBR.Roll.levels"}}</legend>
+    <input type="hidden" name="threat" value="{{threat}}">
+    <input type="hidden" name="effect" value="{{effect}}">
+    <div class="cp-stepper cp-stepper--threat"><b>{{localize "CBR.Level.threat"}}</b>
+      <button type="button" data-level="threat" data-step="-1"><i class="fa-solid fa-minus"></i></button>
+      <span class="cp-stepper__pips" data-pips="threat">{{#each threatPips}}<i class="{{#if this}}is-on{{/if}}"></i>{{/each}}</span>
+      <button type="button" data-level="threat" data-step="1"><i class="fa-solid fa-plus"></i></button>
+      <small data-level-label="threat"></small></div>
+    <div class="cp-stepper cp-stepper--effect"><b>{{localize "CBR.Level.effect"}}</b>
+      <button type="button" data-level="effect" data-step="-1"><i class="fa-solid fa-minus"></i></button>
+      <span class="cp-stepper__pips" data-pips="effect">{{#each effectPips}}<i class="{{#if this}}is-on{{/if}}"></i>{{/each}}</span>
+      <button type="button" data-level="effect" data-step="1"><i class="fa-solid fa-plus"></i></button>
+      <small data-level-label="effect"></small></div>
+    <p class="cp-hint">{{localize "CBR.Call.edgeHint"}}</p>
+  </fieldset>
+  <div class="cp-checks">
+    <span class="cp-checks__label">{{localize "CBR.Call.consequence"}}</span>
+    {{#each consequences}}<label class="cp-check"><input type="checkbox" name="kind_{{key}}"> {{label}}</label>{{/each}}
+  </div>
+  <label class="cp-field cp-field--block"><span>{{localize "CBR.Call.consequenceText"}}</span>
+    <input type="text" name="consequence" placeholder="{{localize 'CBR.Call.consequenceHint'}}"></label>
+</div>

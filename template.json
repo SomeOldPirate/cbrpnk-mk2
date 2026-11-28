@@ -1,0 +1,4 @@
+{
+  "Actor": { "types": ["runner", "hunter", "track"], "runner": {}, "hunter": {}, "track": {} },
+  "Item": { "types": ["item"], "item": {} }
+}

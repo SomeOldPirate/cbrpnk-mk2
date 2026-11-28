@@ -1,0 +1,23 @@
+<div class="cp-form">
+  {{#if protecting}}<p class="cp-callout">{{localize "CBR.Resist.protecting" name=protecting}}</p>{{/if}}
+  <label class="cp-field cp-field--block"><span>{{localize "CBR.Resist.consequence"}}</span>
+    <input type="text" name="consequence" value="{{consequence}}" placeholder="{{localize 'CBR.Resist.consequenceHint'}}"></label>
+  <p class="cp-hint">{{localize "CBR.Resist.convey"}}</p>
+  <fieldset class="cp-radios cp-radios--stack">
+    <legend>{{localize "CBR.Resist.method.label"}}</legend>
+    {{#each methods}}<label class="cp-radio" data-tooltip="{{hint}}"><input type="radio" name="method" value="{{key}}" {{checked checked}}> <strong>{{label}}</strong> <small>{{hint}}</small></label>{{/each}}
+  </fieldset>
+  {{#if overloaded}}<p class="cp-hint cp-warn">{{localize "CBR.Resist.overloaded"}}</p>{{/if}}
+  <fieldset class="cp-approach-pick">
+    <legend>{{localize "CBR.Resist.rollWith"}}</legend>
+    {{#each approaches}}
+    <label class="cp-pick"><input type="radio" name="approach" value="{{key}}" {{checked checked}}>
+      <span class="cp-pick__name">{{label}}</span><span class="cp-pick__pips">{{#each pips}}<i class="{{#if this}}is-on{{/if}}"></i>{{/each}}</span></label>
+    {{/each}}
+  </fieldset>
+  {{#if gear.length}}
+  <label class="cp-field cp-field--block"><span>{{localize "CBR.Resist.depleteGear"}}</span>
+    <select name="gear"><option value="">—</option>{{#each gear}}<option value="{{key}}">{{label}}</option>{{/each}}</select></label>
+  {{/if}}
+  <p class="cp-summary" data-summary></p>
+</div>

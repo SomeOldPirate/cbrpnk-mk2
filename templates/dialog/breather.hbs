@@ -1,0 +1,18 @@
+<div class="cp-form">
+  <label class="cp-field cp-field--block"><span>{{localize "CBR.Breather.how"}}</span>
+    <input type="text" name="how" placeholder="{{localize 'CBR.Breather.howHint'}}"></label>
+  <fieldset class="cp-approach-pick">
+    <legend>{{localize "CBR.Approach.label"}} <small>{{localize "CBR.Breather.noSkill"}}</small></legend>
+    {{#each approaches}}
+    <label class="cp-pick"><input type="radio" name="approach" value="{{key}}" {{checked checked}}>
+      <span class="cp-pick__name">{{label}}</span><span class="cp-pick__pips">{{#each pips}}<i class="{{#if this}}is-on{{/if}}"></i>{{/each}}</span></label>
+    {{/each}}
+  </fieldset>
+  <label class="cp-check"><input type="checkbox" name="angle"> {{localize "CBR.Breather.angle"}}{{#if angle}} ({{angle}}){{/if}}</label>
+  {{#if gear.length}}
+  <label class="cp-field cp-field--block"><span>{{localize "CBR.Breather.gear"}}</span>
+    <select name="gear"><option value="">—</option>{{#each gear}}<option value="{{key}}">{{label}}</option>{{/each}}</select></label>
+  {{/if}}
+  <p class="cp-hint">{{localize "CBR.Breather.table"}}</p>
+  <p class="cp-summary" data-summary></p>
+</div>

@@ -1,0 +1,15 @@
+<div class="cp-form">
+  <fieldset class="cp-radios cp-radios--stack">
+    <legend>{{localize "CBR.Track.which"}}</legend>
+    {{#each tracks}}<label class="cp-radio"><input type="radio" name="track" value="{{id}}" {{checked checked}}> <strong>{{name}}</strong>
+      <small>{{#if label}}{{label}} {{/if}}{{value}}/{{size}}{{#if opposed}} · {{#if opposedLabel}}{{opposedLabel}} {{/if}}{{opposedValue}}/{{opposedSize}}{{/if}}</small></label>{{/each}}
+  </fieldset>
+  <div class="cp-form__row">
+    <label class="cp-field"><span>{{localize "CBR.Track.segments"}}</span><input type="number" name="n" value="{{n}}" min="-12" max="12" step="1"></label>
+    <fieldset class="cp-radios cp-radios--inline">
+      <label class="cp-radio"><input type="radio" name="side" value="runners" {{#if (eq side "runners")}}checked{{/if}}> {{localize "CBR.Track.runners"}}</label>
+      <label class="cp-radio"><input type="radio" name="side" value="opposition" {{#if (eq side "opposition")}}checked{{/if}}> {{localize "CBR.Track.opposition"}}</label>
+    </fieldset>
+  </div>
+  <p class="cp-hint">{{localize "CBR.Track.sideHint"}}</p>
+</div>

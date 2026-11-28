@@ -1,0 +1,7 @@
+<div class="cp-form">
+  <fieldset class="cp-radios cp-radios--stack">
+    <legend>{{localize "CBR.Downtime.repairWhat"}}</legend>
+    {{#each glitched}}<label class="cp-radio"><input type="radio" name="what" value="{{key}}" {{checked checked}}> <i class="fa-solid fa-bug"></i> {{label}}</label>{{/each}}
+  </fieldset>
+  <label class="cp-field cp-field--block"><span>{{localize "CBR.Downtime.repairWho"}}</span><input type="text" name="who"></label>
+</div>

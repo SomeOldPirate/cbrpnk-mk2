@@ -1,0 +1,57 @@
+<div class="cp-header-wrap">
+<header class="cp-head">
+  <div class="cp-head__portrait">
+    <img src="{{actor.img}}" alt="{{actor.name}}" {{#if editable}}data-action="editImage" data-edit="img"{{/if}}>
+    {{#if system.angle.hunted}}<span class="cp-hunted-badge" data-tooltip="{{system.angle.huntedBy}}"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "CBR.Angle.hunted"}}</span>{{/if}}
+  </div>
+  <div class="cp-head__main">
+    <div class="cp-head__row">
+      <input class="cp-head__handle" type="text" name="system.handle" value="{{system.handle}}" placeholder="{{localize 'CBR.Sheet.handle'}}" {{#unless editable}}disabled{{/unless}}>
+      <input class="cp-head__pronouns" type="text" name="system.pronouns" value="{{system.pronouns}}" placeholder="{{localize 'CBR.Sheet.pronouns'}}" {{#unless editable}}disabled{{/unless}}>
+    </div>
+    <div class="cp-head__row">
+      <label class="cp-field cp-field--id"><span>{{localize "CBR.Sheet.id"}}</span>
+        <input type="text" name="name" value="{{actor.name}}" {{#unless editable}}disabled{{/unless}}></label>
+      <label class="cp-field cp-field--grow"><span>{{localize "CBR.Sheet.look"}}</span>
+        <input type="text" name="system.look" value="{{system.look}}" {{#unless editable}}disabled{{/unless}}></label>
+    </div>
+    <div class="cp-head__angle">
+      {{#if angleLabel}}<span class="cp-angle-chip"><i class="fa-solid fa-crosshairs"></i> {{angleLabel}}</span>{{else}}<span class="cp-angle-chip is-empty">{{localize "CBR.Angle.none"}}</span>{{/if}}
+      <span class="cp-debtcred" aria-label="{{localize 'CBR.Angle.debt'}} / {{localize 'CBR.Angle.cred'}}">
+        <b class="cp-debtcred__debt">{{localize "CBR.Angle.debt"}}</b>
+        {{#each debt}}<a class="cp-box cp-box--debt{{#if on}} is-on{{/if}}" {{#if ../editable}}data-action="setDebt" data-n="{{n}}"{{/if}}></a>{{/each}}
+        <i class="cp-debtcred__mid"></i>
+        {{#each cred}}<a class="cp-box cp-box--cred{{#if on}} is-on{{/if}}" {{#if ../editable}}data-action="setCred" data-n="{{n}}"{{/if}}></a>{{/each}}
+        <b class="cp-debtcred__cred">{{localize "CBR.Angle.cred"}}</b>
+      </span>
+    </div>
+  </div>
+  <div class="cp-head__stress">
+    <div class="cp-bar cp-bar--slim">{{localize "CBR.Stress.label"}} <small>{{localize "CBR.Stress.costs"}}</small></div>
+    <div class="cp-stress">
+      <a class="cp-stress__bolt{{#if system.stress.overloaded}} is-on{{/if}}" {{#if editable}}data-action="toggleOverload"{{/if}} data-tooltip="{{localize 'CBR.Stress.overloadTip'}}"><i class="fa-solid fa-bolt"></i></a>
+      {{#each stress}}<a class="cp-diamond{{#if on}} is-on{{/if}}{{#if last}} is-last{{/if}}{{#if permanent}} is-permanent{{/if}}" {{#if ../editable}}data-action="setStress" data-n="{{n}}"{{/if}}></a>{{/each}}
+    </div>
+    {{#if system.stress.overloaded}}<div class="cp-tag cp-tag--overload"><i class="fa-solid fa-bolt"></i> {{localize "CBR.Stress.overloaded"}}</div>{{/if}}
+    {{#if campaign}}
+    <div class="cp-permanent">
+      <span>{{localize "CBR.Stress.permanent"}}</span>
+      {{#each stress}}<a class="cp-mini{{#if permanent}} is-on{{/if}}" {{#if ../editable}}data-action="setPermanent" data-n="{{n}}"{{/if}}></a>{{/each}}
+    </div>
+    {{/if}}
+  </div>
+</header>
+<nav class="cp-moves">
+  <button type="button" data-action="roll" class="cp-move cp-move--main"><i class="fa-solid fa-dice-d6"></i> {{localize "CBR.Roll.action"}}</button>
+  <button type="button" data-action="resist" class="cp-move"><i class="fa-solid fa-shield-halved"></i> {{localize "CBR.Resist.kicker"}}</button>
+  <button type="button" data-action="flashback" class="cp-move"><i class="fa-solid fa-clock-rotate-left"></i> {{localize "CBR.Flashback.kicker"}}</button>
+  <button type="button" data-action="breather" class="cp-move"><i class="fa-solid fa-mug-hot"></i> {{localize "CBR.Breather.kicker"}}</button>
+  <button type="button" data-action="angleRoll" class="cp-move"><i class="fa-solid fa-sun"></i> {{localize "CBR.AngleRoll.kicker"}}</button>
+</nav>
+{{#if system.dead}}
+<div class="cp-banner cp-banner--dead"><i class="fa-solid fa-skull"></i> {{localize "CBR.Harm.deadBanner"}}
+  {{#if editable}}<button type="button" data-action="toggleDead">{{localize "CBR.Harm.undo"}}</button>{{/if}}</div>
+{{else if system.out}}
+<div class="cp-banner cp-banner--out"><i class="fa-solid fa-user-slash"></i> {{localize "CBR.Harm.outBanner"}}</div>
+{{/if}}
+</div>

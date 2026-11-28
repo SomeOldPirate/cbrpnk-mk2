@@ -1,0 +1,8 @@
+<div class="cp-form">
+  <p class="cp-callout cp-callout--danger"><i class="fa-solid fa-bolt"></i> {{localize "CBR.Overload.prompt"}}</p>
+  <fieldset class="cp-radios cp-radios--stack">
+    <legend>{{localize "CBR.Overload.which"}}</legend>
+    {{#each approaches}}<label class="cp-radio{{#if glitched}} is-disabled{{/if}}"><input type="radio" name="approach" value="{{key}}" {{checked checked}} {{#if glitched}}disabled{{/if}}> <strong>{{label}}</strong> <small>{{flaw}}{{#if glitched}} · {{localize "CBR.Sheet.glitched"}}{{/if}}</small></label>{{/each}}
+  </fieldset>
+  {{#if rookieBeat}}<label class="cp-check"><input type="checkbox" name="rookie"> {{localize "CBR.Overload.rookieOption"}}</label>{{/if}}
+</div>

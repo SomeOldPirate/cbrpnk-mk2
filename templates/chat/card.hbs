@@ -1,0 +1,62 @@
+<article class="cp-card cp-card--{{kind}}{{#if result}} cp-card--{{result}}{{/if}}{{#if glitchKind}} cp-card--glitch-{{glitchKind}}{{/if}}">
+  <header class="cp-card__head">
+    {{#if img}}<img class="cp-card__img" src="{{img}}" alt="">{{/if}}
+    <div class="cp-card__titles">
+      {{#if kicker}}<span class="cp-card__kicker">{{{kicker}}}</span>{{/if}}
+      <h3 class="cp-card__title">{{{title}}}</h3>
+      {{#if subtitle}}<span class="cp-card__subtitle">{{{subtitle}}}</span>{{/if}}
+    </div>
+  </header>
+
+  {{#if stakes}}
+  <div class="cp-card__stakes">
+    {{#if threatPips}}<span class="cp-level cp-level--threat" data-tooltip="{{localize 'CBR.Level.threat'}}: {{threatLabel}}"><b>T</b>{{#each threatPips}}<i class="{{#if this}}is-on{{/if}}"></i>{{/each}}<small>{{threatLabel}}</small></span>{{/if}}
+    {{#if effectPips}}<span class="cp-level cp-level--effect" data-tooltip="{{localize 'CBR.Level.effect'}}: {{effectLabel}}"><b>E</b>{{#each effectPips}}<i class="{{#if this}}is-on{{/if}}"></i>{{/each}}<small>{{effectLabel}}</small></span>{{/if}}
+  </div>
+  {{/if}}
+
+  {{#if dice}}
+  <div class="cp-card__dice{{#if zero}} is-zero{{/if}}">
+    {{#each dice}}
+    <span class="cp-die cp-die--{{value}}{{#if kept}} is-kept{{/if}}{{#if glitch}} is-glitch{{/if}}" aria-label="{{value}}">
+      {{#each pips}}<i class="cp-dpip cp-dpip--{{this}}"></i>{{/each}}
+    </span>
+    {{/each}}
+    {{#if zero}}<span class="cp-card__zero">{{localize "CBR.Roll.zeroNote"}}</span>{{/if}}
+  </div>
+  {{/if}}
+
+  {{#if resultLabel}}
+  <div class="cp-card__result">
+    <span class="cp-card__verdict">{{resultLabel}}</span>
+    {{#if outcome}}<p class="cp-card__outcome">{{{outcome}}}</p>{{/if}}
+  </div>
+  {{/if}}
+
+  {{#if glitchLabel}}
+  <div class="cp-card__glitch cp-card__glitch--{{glitchKind}}">
+    <span class="cp-card__glitch-label"><i class="fa-solid fa-bug"></i> {{glitchLabel}}</span>
+    <p>{{glitchText}}</p>
+  </div>
+  {{/if}}
+
+  {{#if lines.length}}
+  <ul class="cp-card__lines">
+    {{#each lines}}<li>{{{this}}}</li>{{/each}}
+  </ul>
+  {{/if}}
+
+  {{#if body}}<div class="cp-card__body">{{{body}}}</div>{{/if}}
+
+  <div class="cp-card__slot"></div>
+
+  {{#if buttons.length}}
+  <div class="cp-card__buttons">
+    {{#each buttons}}
+    <button type="button" data-cp-action="{{action}}" data-cp-who="{{who}}"{{#if key}} data-cp-key="{{key}}"{{/if}}{{#if target}} data-cp-target="{{target}}"{{/if}}{{#each data}} data-{{@key}}="{{this}}"{{/each}}>
+      {{#if icon}}<i class="{{icon}}"></i>{{/if}} {{label}}
+    </button>
+    {{/each}}
+  </div>
+  {{/if}}
+</article>

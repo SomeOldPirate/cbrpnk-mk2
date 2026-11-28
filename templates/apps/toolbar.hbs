@@ -1,0 +1,15 @@
+<nav class="cp-toolbar__bar{{#if collapsed}} is-collapsed{{/if}}" aria-label="CBR+PNK">
+  <button type="button" class="cp-toolbar__brand" data-action="collapse" data-tooltip="{{localize 'CBR.Toolbar.collapse'}}">C+P</button>
+  {{#unless collapsed}}
+  <button type="button" data-action="board" data-tooltip="{{localize 'CBR.Toolbar.board'}}"><i class="fa-solid fa-satellite-dish"></i></button>
+  {{#if hasRunner}}
+  <button type="button" data-action="runner" data-tooltip="{{localize 'CBR.Toolbar.runner'}}"><i class="fa-solid fa-id-card"></i></button>
+  <button type="button" data-action="roll" data-tooltip="{{localize 'CBR.Toolbar.roll'}}"><i class="fa-solid fa-dice-d6"></i></button>
+  {{/if}}
+  {{#if isGM}}
+  <button type="button" data-action="call" data-tooltip="{{localize 'CBR.Toolbar.call'}}"><i class="fa-solid fa-tower-broadcast"></i></button>
+  <button type="button" data-action="generate" data-tooltip="{{localize 'CBR.Toolbar.generate'}}"><i class="fa-solid fa-shuffle"></i></button>
+  <button type="button" data-action="newRun" data-tooltip="{{localize 'CBR.Toolbar.newRun'}}"><i class="fa-solid fa-rotate"></i></button>
+  {{/if}}
+  {{/unless}}
+</nav>

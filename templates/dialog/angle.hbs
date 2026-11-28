@@ -1,0 +1,19 @@
+<div class="cp-form">
+  <p class="cp-callout"><strong>{{angle}}</strong>{{#if details}} — {{details}}{{/if}}</p>
+  <fieldset class="cp-approach-pick">
+    <legend>{{localize "CBR.AngleRoll.approach"}}</legend>
+    {{#each approaches}}
+    <label class="cp-pick{{#if glitched}} is-glitched{{/if}}"><input type="radio" name="approach" value="{{key}}" {{checked checked}}>
+      <span class="cp-pick__name">{{label}}</span><span class="cp-pick__pips">{{#each pips}}<i class="{{#if this}}is-on{{/if}}"></i>{{/each}}</span>
+      {{#if glitched}}<span class="cp-pick__glitch"><i class="fa-solid fa-bug"></i> −1d</span>{{/if}}</label>
+    {{/each}}
+  </fieldset>
+  <fieldset class="cp-radios cp-radios--stack">
+    <legend>{{localize "CBR.AngleRoll.howRun"}}</legend>
+    <label class="cp-radio"><input type="radio" name="run" value="" checked> {{localize "CBR.AngleRoll.run.done"}}</label>
+    <label class="cp-radio"><input type="radio" name="run" value="failedRequirements"> {{localize "CBR.AngleRoll.run.failedRequirements"}}</label>
+    <label class="cp-radio"><input type="radio" name="run" value="abandoned"> {{localize "CBR.AngleRoll.run.abandoned"}}</label>
+  </fieldset>
+  <p class="cp-hint">{{localize "CBR.AngleRoll.debtCred" debt=debt cred=cred}}</p>
+  <p class="cp-summary" data-summary></p>
+</div>

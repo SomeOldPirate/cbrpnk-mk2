@@ -1,0 +1,92 @@
+<section class="tab cp-loadout {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
+  <div class="cp-cols cp-cols--two">
+    <div class="cp-col">
+      <div class="cp-bar">{{localize "CBR.Load.label"}} <small>{{loadBar.used}} / {{#if loadBar.chosen}}{{loadBar.limit}}{{else}}—{{/if}}</small></div>
+      <p class="cp-hint">{{localize "CBR.Load.hint"}}</p>
+      <div class="cp-loads">
+        {{#each loads}}
+        <a class="cp-load{{#if on}} is-on{{/if}}" {{#if ../editable}}data-action="setLoad" data-key="{{key}}"{{/if}}>
+          <i class="cp-diamond{{#if on}} is-on{{/if}}"></i>
+          <strong>{{label}} [{{limit}}]</strong> <span>{{hint}}</span>
+        </a>
+        {{/each}}
+      </div>
+      <div class="cp-loadbar{{#if loadBar.over}} is-over{{/if}}">
+        {{#each loadBar.boxes}}<i class="{{#if on}}is-on{{/if}}{{#if over}} is-over{{/if}}"></i>{{/each}}
+      </div>
+
+      <ul class="cp-gear">
+        {{#each gear}}
+        <li class="cp-gear__item{{#if marked}} is-marked{{/if}}{{#if crossed}} is-crossed{{/if}}">
+          <a class="cp-gear__mark" {{#if ../editable}}data-action="markGear" data-key="{{key}}"{{/if}} data-tooltip="{{localize 'CBR.Gear.markTip'}}">
+            {{#each slots}}<i class="cp-diamond{{#if ../marked}} is-on{{/if}}"></i>{{/each}}
+          </a>
+          <span class="cp-gear__name">{{label}}{{#if tag}} <small>{{tag}}</small>{{/if}}</span>
+          {{#if uses}}<span class="cp-uses">{{#each uses}}<a class="cp-mini{{#if on}} is-on{{/if}}" {{#if ../../editable}}data-action="setUses" data-key="{{../key}}" data-n="{{n}}"{{/if}}></a>{{/each}}</span>{{/if}}
+          {{#if marked}}{{#if ../editable}}<a class="cp-icon-btn" data-action="crossGear" data-key="{{key}}" data-tooltip="{{localize 'CBR.Gear.crossTip'}}"><i class="fa-solid fa-{{#if crossed}}rotate-left{{else}}strikethrough{{/if}}"></i></a>{{/if}}{{/if}}
+        </li>
+        {{/each}}
+        <li class="cp-gear__item cp-gear__item--extra">
+          <span class="cp-gear__mark">{{#each extraLoad}}<a class="cp-diamond{{#if on}} is-on{{/if}}" {{#if ../editable}}data-action="setExtraLoad" data-n="{{n}}"{{/if}}></a>{{/each}}</span>
+          <span class="cp-gear__name">{{localize "CBR.Gear.extraLoad"}} <small>{{localize "CBR.Gear.extraLoadTag"}}</small></span>
+        </li>
+      </ul>
+      <p class="cp-hint">{{localize "CBR.Gear.gradeHint"}}</p>
+    </div>
+
+    <div class="cp-col">
+      <div class="cp-bar">{{localize "CBR.Gear.custom"}}
+        {{#if editable}}<a class="cp-bar__btn" data-action="listAdd" data-list="gear.custom" data-tooltip="{{localize 'CBR.Gear.addCustom'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}</div>
+      <ul class="cp-gear cp-gear--custom">
+        {{#each customGear}}
+        <li class="cp-gear__item{{#if marked}} is-marked{{/if}}{{#if crossed}} is-crossed{{/if}}{{#if glitched}} is-glitched{{/if}}">
+          <a class="cp-gear__mark" {{#if ../editable}}data-action="markCustom" data-index="{{index}}"{{/if}}>{{#each slotList}}<i class="cp-diamond{{#if ../marked}} is-on{{/if}}"></i>{{/each}}</a>
+          <input class="cp-gear__input" type="text" data-list="gear.custom" data-index="{{index}}" data-prop="name" value="{{name}}" placeholder="{{localize 'CBR.Gear.customName'}}" {{#unless ../editable}}disabled{{/unless}}>
+          <select data-list="gear.custom" data-index="{{index}}" data-prop="slots" data-tooltip="{{localize 'CBR.Gear.slots'}}" {{#unless ../editable}}disabled{{/unless}}>
+            {{#each ../slotOptions}}<option value="{{this}}" {{#if (eq this ../slots)}}selected{{/if}}>{{this}}</option>{{/each}}
+          </select>
+          <select data-list="gear.custom" data-index="{{index}}" data-prop="grade" {{#unless ../editable}}disabled{{/unless}}>
+            {{#each ../grades}}<option value="{{key}}" {{#if (eq key ../grade)}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+          <label class="cp-check cp-check--glitch" data-tooltip="{{localize 'CBR.Sheet.glitched'}}"><input type="checkbox" data-list="gear.custom" data-index="{{index}}" data-prop="glitched" {{checked glitched}} {{#unless ../editable}}disabled{{/unless}}><i class="fa-solid fa-bug"></i></label>
+          {{#if ../editable}}
+          {{#if marked}}<a class="cp-icon-btn" data-action="crossCustom" data-index="{{index}}" data-tooltip="{{localize 'CBR.Gear.crossTip'}}"><i class="fa-solid fa-{{#if crossed}}rotate-left{{else}}strikethrough{{/if}}"></i></a>{{/if}}
+          <a class="cp-icon-btn" data-action="listRemove" data-list="gear.custom" data-index="{{index}}"><i class="fa-solid fa-trash"></i></a>
+          {{/if}}
+        </li>
+        {{else}}<li class="cp-empty">{{localize "CBR.Gear.noCustom"}}</li>
+        {{/each}}
+      </ul>
+
+      <div class="cp-bar cp-bar--sub">{{localize "CBR.Asset.plural"}}
+        {{#if editable}}<a class="cp-bar__btn" data-action="listAdd" data-list="assets"><i class="fa-solid fa-plus"></i></a>{{/if}}</div>
+      <p class="cp-hint">{{localize "CBR.Asset.hint"}}</p>
+      <ul class="cp-list">
+        {{#each assets}}
+        <li class="cp-list__item{{#if glitched}} is-glitched{{/if}}">
+          <input type="text" data-list="assets" data-index="{{index}}" data-prop="name" value="{{name}}" placeholder="{{localize 'CBR.Asset.name'}}" {{#unless ../editable}}disabled{{/unless}}>
+          <input type="text" data-list="assets" data-index="{{index}}" data-prop="desc" value="{{desc}}" placeholder="{{localize 'CBR.Asset.desc'}}" {{#unless ../editable}}disabled{{/unless}}>
+          <label class="cp-check cp-check--glitch"><input type="checkbox" data-list="assets" data-index="{{index}}" data-prop="glitched" {{checked glitched}} {{#unless ../editable}}disabled{{/unless}}><i class="fa-solid fa-bug"></i></label>
+          {{#if ../editable}}<a class="cp-icon-btn" data-action="listRemove" data-list="assets" data-index="{{index}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+        </li>
+        {{else}}<li class="cp-empty">{{localize "CBR.Asset.none"}}</li>
+        {{/each}}
+      </ul>
+
+      <div class="cp-bar cp-bar--sub">{{localize "CBR.Upgrade.plural"}}
+        {{#if editable}}<a class="cp-bar__btn" data-action="listAdd" data-list="upgrades"><i class="fa-solid fa-plus"></i></a>{{/if}}</div>
+      <p class="cp-hint">{{localize "CBR.Upgrade.hint"}}</p>
+      <ul class="cp-list">
+        {{#each upgrades}}
+        <li class="cp-list__item">
+          <input type="text" data-list="upgrades" data-index="{{index}}" data-prop="name" value="{{name}}" placeholder="{{localize 'CBR.Upgrade.name'}}" {{#unless ../editable}}disabled{{/unless}}>
+          <input type="text" data-list="upgrades" data-index="{{index}}" data-prop="desc" value="{{desc}}" placeholder="{{localize 'CBR.Upgrade.desc'}}" {{#unless ../editable}}disabled{{/unless}}>
+          {{#if ../editable}}<a class="cp-icon-btn" data-action="listRemove" data-list="upgrades" data-index="{{index}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+        </li>
+        {{else}}<li class="cp-empty">{{localize "CBR.Upgrade.none"}}</li>
+        {{/each}}
+      </ul>
+      {{#if editable}}<button type="button" class="cp-btn cp-btn--ghost" data-action="newRun" data-tooltip="{{localize 'CBR.Run.resetMineTip'}}"><i class="fa-solid fa-rotate"></i> {{localize "CBR.Run.resetMine"}}</button>{{/if}}
+    </div>
+  </div>
+</section>

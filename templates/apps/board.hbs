@@ -1,0 +1,51 @@
+<section class="cp-board__body">
+  <header class="cp-board__run">
+    <div class="cp-board__title">
+      <span class="cp-board__kicker">{{localize "CBR.Run.lastRun"}}</span>
+      <strong>{{#if run.title}}{{run.title}}{{else}}{{localize "CBR.Run.untitled"}}{{/if}}</strong>
+      {{#if isGM}}<a class="cp-icon-btn" data-action="edit" data-tooltip="{{localize 'CBR.Run.edit'}}"><i class="fa-solid fa-pen"></i></a>
+      <a class="cp-icon-btn" data-action="generate" data-tooltip="{{localize 'CBR.Generator.kicker'}}"><i class="fa-solid fa-shuffle"></i></a>{{/if}}
+    </div>
+    <ol class="cp-phases">
+      {{#each phases}}<li class="cp-phase{{#if on}} is-on{{/if}}{{#if past}} is-past{{/if}}" {{#if ../isGM}}data-action="phase" data-key="{{key}}"{{/if}} data-tooltip="{{hint}}"><i class="{{icon}}"></i><span>{{label}}</span></li>{{/each}}
+    </ol>
+    {{#if hasOutline}}
+    <dl class="cp-board__outline">
+      {{#if run.objective}}<dt>{{localize "CBR.Run.objective"}}</dt><dd>{{run.objective}}</dd>{{/if}}
+      {{#if run.payload}}<dt>{{localize "CBR.Run.payload"}}</dt><dd>{{run.payload}}</dd>{{/if}}
+      {{#if run.location}}<dt>{{localize "CBR.Run.location"}}</dt><dd>{{run.location}}</dd>{{/if}}
+      {{#if plan}}<dt>{{plan.label}}</dt><dd>{{#if plan.answer}}{{plan.answer}}{{else}}<em>{{plan.detail}}</em>{{/if}}</dd>{{/if}}
+      {{#if isGM}}{{#if run.twist}}<dt class="cp-gm-only">{{localize "CBR.Run.twist"}}</dt><dd class="cp-gm-only">{{run.twist}}</dd>{{/if}}{{/if}}
+    </dl>
+    {{else}}
+    <p class="cp-hint">{{#if isGM}}{{localize "CBR.Run.emptyGM"}}{{else}}{{localize "CBR.Run.empty"}}{{/if}}</p>
+    {{/if}}
+  </header>
+
+  <div class="cp-board__tracks">
+    {{#each tracks}}
+    <div class="cp-wtrack cp-wtrack--{{kind}}{{#if full}} is-full{{/if}}" data-actor-id="{{id}}">
+      <div class="cp-wtrack__head">
+        <a class="cp-wtrack__name" data-action="open">{{name}}</a>
+        <small>{{kindLabel}}</small>
+        {{#if owner}}<a class="cp-wtrack__unpin" data-action="unpin" data-tooltip="{{localize 'CBR.Track.unpin'}}"><i class="fa-solid fa-thumbtack-slash"></i></a>{{/if}}
+      </div>
+      <div class="cp-wtrack__row">
+        {{#if label}}<span class="cp-wtrack__label">{{label}}</span>{{/if}}
+        <div class="cp-segs">{{#each segments}}<a class="cp-seg{{#if on}} is-on{{/if}}" {{#if ../owner}}data-action="tick" data-n="{{n}}"{{/if}}></a>{{/each}}</div>
+        <span class="cp-wtrack__count">{{value}}/{{size}}</span>
+      </div>
+      {{#if opposed}}
+      <div class="cp-wtrack__row cp-wtrack__row--opp{{#if opposedFull}} is-full{{/if}}">
+        {{#if opposedLabel}}<span class="cp-wtrack__label">{{opposedLabel}}</span>{{/if}}
+        <div class="cp-segs">{{#each opposedSegments}}<a class="cp-seg{{#if on}} is-on{{/if}}" {{#if ../owner}}data-action="tick" data-side="opposition" data-n="{{n}}"{{/if}}></a>{{/each}}</div>
+        <span class="cp-wtrack__count">{{opposedValue}}/{{opposedSize}}</span>
+      </div>
+      {{/if}}
+    </div>
+    {{else}}
+    <p class="cp-hint">{{localize "CBR.Track.noneHint"}}</p>
+    {{/each}}
+    {{#if canCreate}}<button type="button" class="cp-btn cp-btn--small" data-action="create"><i class="fa-solid fa-plus"></i> {{localize "CBR.Track.new"}}</button>{{/if}}
+  </div>
+</section>

@@ -1,0 +1,7 @@
+<div class="cp-form">
+  <fieldset class="cp-radios cp-radios--stack">
+    <label class="cp-radio"><input type="radio" name="what" value="stress" checked> {{localize "CBR.Downtime.recoverStressOpt" n=stress}}</label>
+    <label class="cp-radio{{#unless harm}} is-disabled{{/unless}}"><input type="radio" name="what" value="harm" {{#unless harm}}disabled{{/unless}}> {{localize "CBR.Downtime.recoverHarmOpt"}}</label>
+  </fieldset>
+  <label class="cp-field cp-field--block"><span>{{localize "CBR.Downtime.recoverHow"}}</span><input type="text" name="how"></label>
+</div>

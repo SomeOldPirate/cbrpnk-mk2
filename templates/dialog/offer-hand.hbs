@@ -1,0 +1,6 @@
+<div class="cp-form">
+  <p class="cp-hint">{{localize "CBR.AngleRoll.offerPrompt"}}</p>
+  <fieldset class="cp-radios cp-radios--stack">
+    {{#each others}}<label class="cp-radio"><input type="radio" name="target" value="{{id}}" {{checked checked}}> <strong>{{name}}</strong> <small>{{result}}</small></label>{{/each}}
+  </fieldset>
+</div>

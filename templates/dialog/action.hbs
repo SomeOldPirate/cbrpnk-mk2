@@ -1,0 +1,104 @@
+<div class="cp-form">
+  <label class="cp-field cp-field--block"><span>{{localize "CBR.Roll.goal"}}</span>
+    <input type="text" name="goal" value="{{goal}}" placeholder="{{localize 'CBR.Roll.goalHint'}}"></label>
+  {{#if consequence}}<p class="cp-callout"><strong>{{localize "CBR.Roll.atStake"}}:</strong> {{consequence}}</p>{{/if}}
+  <input type="hidden" name="consequence" value="{{consequence}}">
+
+  <fieldset class="cp-approach-pick">
+    <legend>{{localize "CBR.Approach.label"}}</legend>
+    {{#each approaches}}
+    <label class="cp-pick{{#if glitched}} is-glitched{{/if}}" data-tooltip="{{hint}}">
+      <input type="radio" name="approach" value="{{key}}" {{checked checked}}>
+      <span class="cp-pick__name">{{label}}</span>
+      <span class="cp-pick__pips">{{#each pips}}<i class="{{#if this}}is-on{{/if}}"></i>{{/each}}</span>
+      {{#if glitched}}<span class="cp-pick__glitch"><i class="fa-solid fa-bug"></i> {{flaw}}</span>{{/if}}
+    </label>
+    {{/each}}
+  </fieldset>
+
+  <div class="cp-form__row">
+    <label class="cp-field cp-field--grow"><span>{{localize "CBR.Skill.label"}}</span>
+      <select name="skill">
+        <option value="">— {{localize "CBR.Skill.none"}} —</option>
+        {{#each skills}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}} ({{dice}}){{#if expertise}} · {{expertise}}{{/if}}</option>{{/each}}
+      </select></label>
+    <label class="cp-field"><span>{{localize "CBR.Roll.expertise"}}</span>
+      <select name="expertise" data-tooltip="{{localize 'CBR.Roll.expertiseTip'}}">
+        <option value="">—</option>
+        <option value="edgeThreat">{{localize "CBR.Roll.expertiseThreat"}}</option>
+        <option value="edgeEffect">{{localize "CBR.Roll.expertiseEffect"}}</option>
+        <option value="die">{{localize "CBR.Roll.expertiseDie"}}</option>
+      </select></label>
+  </div>
+
+  <fieldset class="cp-levels{{#if locked}} is-locked{{/if}}">
+    <legend>{{localize "CBR.Roll.levels"}}{{#if locked}} · {{localize "CBR.Roll.setByGM"}}{{/if}}</legend>
+    <input type="hidden" name="threat" value="{{threat}}">
+    <input type="hidden" name="effect" value="{{effect}}">
+    <div class="cp-stepper cp-stepper--threat">
+      <b>{{localize "CBR.Level.threat"}}</b>
+      {{#unless locked}}<button type="button" data-level="threat" data-step="-1"><i class="fa-solid fa-minus"></i></button>{{/unless}}
+      <span class="cp-stepper__pips" data-pips="threat">{{#each threatPips}}<i class="{{#if this}}is-on{{/if}}"></i>{{/each}}</span>
+      {{#unless locked}}<button type="button" data-level="threat" data-step="1"><i class="fa-solid fa-plus"></i></button>{{/unless}}
+      <small data-level-label="threat"></small>
+    </div>
+    <div class="cp-stepper cp-stepper--effect">
+      <b>{{localize "CBR.Level.effect"}}</b>
+      {{#unless locked}}<button type="button" data-level="effect" data-step="-1"><i class="fa-solid fa-minus"></i></button>{{/unless}}
+      <span class="cp-stepper__pips" data-pips="effect">{{#each effectPips}}<i class="{{#if this}}is-on{{/if}}"></i>{{/each}}</span>
+      {{#unless locked}}<button type="button" data-level="effect" data-step="1"><i class="fa-solid fa-plus"></i></button>{{/unless}}
+      <small data-level-label="effect"></small>
+    </div>
+    <div class="cp-trade">
+      <span>{{localize "CBR.Roll.trade"}}</span>
+      <button type="button" data-level="both" data-step="1"><i class="fa-solid fa-arrow-up"></i> {{localize "CBR.Roll.raiseBoth"}}</button>
+      <button type="button" data-level="both" data-step="-1"><i class="fa-solid fa-arrow-down"></i> {{localize "CBR.Roll.lowerBoth"}}</button>
+    </div>
+  </fieldset>
+
+  <fieldset class="cp-boost">
+    <legend>{{localize "CBR.Roll.boost"}}</legend>
+    <div class="cp-form__row">
+      <label class="cp-field cp-field--grow"><span>{{localize "CBR.Push.label"}}</span>
+        <select name="push">
+          <option value="">— {{localize "CBR.Push.none"}} —</option>
+          {{#each pushBenefits}}<option value="{{key}}">{{label}}</option>{{/each}}
+        </select></label>
+      <fieldset class="cp-radios cp-radios--inline">
+        <label class="cp-radio{{#if overloaded}} is-disabled{{/if}}"><input type="radio" name="pushCost" value="stress" {{#unless overloaded}}checked{{/unless}} {{#if overloaded}}disabled{{/if}}> {{localize "CBR.Push.stress"}}</label>
+        <label class="cp-radio"><input type="radio" name="pushCost" value="glitch" {{#if overloaded}}checked{{/if}}> {{localize "CBR.Push.glitch"}}</label>
+      </fieldset>
+    </div>
+    {{#if teammates.length}}
+    <label class="cp-field cp-field--inline"><span>{{localize "CBR.Roll.assistLabel"}}</span>
+      <select name="assist"><option value="">—</option>{{#each teammates}}<option value="{{id}}" {{#if overloaded}}disabled{{/if}}>{{name}}{{#if overloaded}} ({{localize "CBR.Stress.overloaded"}}){{/if}}</option>{{/each}}</select>
+    </label>
+    {{/if}}
+    {{#if augmentations.length}}
+    <div class="cp-checks">
+      <span class="cp-checks__label">{{localize "CBR.Roll.activate"}}</span>
+      {{#each augmentations}}<label class="cp-check{{#if glitched}} is-glitched{{/if}}"><input type="checkbox" name="aug_{{index}}" {{#if ../overloaded}}disabled{{/if}}> {{name}}{{#if glitched}} <i class="fa-solid fa-bug"></i>{{/if}}</label>{{/each}}
+    </div>
+    {{/if}}
+    {{#if glitchedGear.length}}
+    <div class="cp-checks">
+      <span class="cp-checks__label">{{localize "CBR.Roll.usingGlitched"}}</span>
+      {{#each glitchedGear}}<label class="cp-check is-glitched"><input type="checkbox" name="gg_{{@index}}"> {{name}} <i class="fa-solid fa-bug"></i></label>{{/each}}
+    </div>
+    {{/if}}
+    <div class="cp-form__row">
+      <label class="cp-field cp-field--inline"><span>{{localize "CBR.Roll.otherGlitches"}}</span><input type="number" name="otherGlitches" value="0" min="0" max="6" step="1"></label>
+      <label class="cp-field cp-field--inline"><span>{{localize "CBR.Roll.otherDice"}}</span><input type="number" name="bonus" value="0" min="-4" max="4" step="1"></label>
+    </div>
+  </fieldset>
+
+  <div class="cp-form__row">
+    {{#if canLead}}<label class="cp-check"><input type="checkbox" name="lead"> {{localize "CBR.Roll.leadGroup"}}</label>{{/if}}
+    {{#unless project}}<label class="cp-check"><input type="checkbox" name="setup"> {{localize "CBR.Roll.setupLabel"}}</label>{{/unless}}
+  </div>
+  {{#if penalties.lessEffect}}<p class="cp-hint">{{localize "CBR.Note.harm1"}}</p>{{/if}}
+  {{#if penalties.minusDie}}<p class="cp-hint">{{localize "CBR.Harm.minusDieNote"}}</p>{{/if}}
+  {{#if penalties.out}}<p class="cp-hint cp-warn">{{localize "CBR.Harm.outWarn"}}</p>{{/if}}
+  {{#if overloaded}}<p class="cp-hint cp-warn">{{localize "CBR.Stress.overloadedWarn"}}</p>{{/if}}
+  <p class="cp-summary" data-summary></p>
+</div>

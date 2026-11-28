@@ -1,0 +1,16 @@
+<div class="cp-form">
+  <label class="cp-field cp-field--block"><span>{{localize "CBR.Run.title"}}</span><input type="text" name="title" value="{{run.title}}"></label>
+  <label class="cp-field cp-field--block"><span>{{localize "CBR.Run.objective"}}</span><input type="text" name="objective" value="{{run.objective}}"></label>
+  <div class="cp-form__row">
+    <label class="cp-field cp-field--grow"><span>{{localize "CBR.Run.target"}}</span><input type="text" name="target" value="{{run.target}}"></label>
+    <label class="cp-field cp-field--grow"><span>{{localize "CBR.Run.payload"}}</span><input type="text" name="payload" value="{{run.payload}}"></label>
+  </div>
+  <label class="cp-field cp-field--block"><span>{{localize "CBR.Run.location"}}</span><input type="text" name="location" value="{{run.location}}"></label>
+  <div class="cp-form__row">
+    <label class="cp-field"><span>{{localize "CBR.Plan.label"}}</span>
+      <select name="plan"><option value="">—</option>{{#each plans}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}} — {{detail}}</option>{{/each}}</select></label>
+    <label class="cp-field cp-field--grow"><span>{{localize "CBR.Plan.answer"}}</span><input type="text" name="planDetail" value="{{run.planDetail}}"></label>
+  </div>
+  <label class="cp-field cp-field--block"><span>{{localize "CBR.Run.twist"}} <small>({{localize "CBR.Run.gmOnly"}})</small></span><input type="text" name="twist" value="{{run.twist}}"></label>
+  <input type="hidden" name="phase" value="{{run.phase}}">
+</div>

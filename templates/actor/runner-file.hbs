@@ -1,0 +1,34 @@
+<section class="tab cp-file {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
+  <div class="cp-cols cp-cols--two">
+    <div class="cp-col">
+      <div class="cp-bar">{{localize "CBR.Angle.label"}}</div>
+      <p class="cp-hint">{{localize "CBR.Angle.prompt"}}</p>
+      <div class="cp-angles">
+        {{#each angles}}<a class="cp-angle{{#if on}} is-on{{/if}}" {{#if ../editable}}data-action="setAngle" data-key="{{key}}"{{/if}}><i class="cp-diamond{{#if on}} is-on{{/if}}"></i> {{label}}</a>{{/each}}
+      </div>
+      <label class="cp-field cp-field--block"><span>{{localize "CBR.Angle.details"}}</span>
+        <textarea name="system.angle.details" rows="3" {{#unless editable}}disabled{{/unless}}>{{system.angle.details}}</textarea></label>
+      <div class="cp-hunted{{#if system.angle.hunted}} is-on{{/if}}">
+        <label class="cp-check cp-check--hunted"><input type="checkbox" name="system.angle.hunted" {{checked system.angle.hunted}} {{#unless editable}}disabled{{/unless}}> <i class="fa-solid fa-triangle-exclamation"></i> {{localize "CBR.Angle.hunted"}}</label>
+        <input type="text" name="system.angle.huntedBy" value="{{system.angle.huntedBy}}" placeholder="{{localize 'CBR.Angle.huntedBy'}}" {{#unless editable}}disabled{{/unless}}>
+      </div>
+      <label class="cp-field"><span>{{localize "CBR.Angle.patron"}}</span>
+        <input type="text" name="system.angle.patron" value="{{system.angle.patron}}" placeholder="{{localize 'CBR.Angle.patronHint'}}" {{#unless editable}}disabled{{/unless}}></label>
+      <p class="cp-hint">{{localize "CBR.Angle.debtCredHint"}}</p>
+
+      <div class="cp-bar cp-bar--sub">{{localize "CBR.Rookie.label"}}
+        <label class="cp-check cp-check--bar"><input type="checkbox" name="system.rookie.enabled" {{checked system.rookie.enabled}} {{#unless editable}}disabled{{/unless}}> {{localize "CBR.Rookie.enable"}}</label></div>
+      {{#if system.rookie.enabled}}
+      <p class="cp-hint">{{localize "CBR.Rookie.hint"}}</p>
+      <ul class="cp-beats">
+        {{#each beats}}<li><a class="cp-beat{{#if on}} is-on{{/if}}" {{#if ../editable}}data-action="toggleBeat" data-key="{{key}}"{{/if}}><i class="cp-mini{{#if on}} is-on{{/if}}"></i> {{label}}</a></li>{{/each}}
+      </ul>
+      <p class="cp-hint">{{localize "CBR.Rookie.rules"}}</p>
+      {{/if}}
+    </div>
+    <div class="cp-col cp-col--notes">
+      <div class="cp-bar">{{localize "CBR.Sheet.notes"}}</div>
+      {{formInput fields.notes value=system.notes enriched=enrichedNotes toggled=true editable=editable name="system.notes"}}
+    </div>
+  </div>
+</section>

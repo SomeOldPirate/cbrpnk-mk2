@@ -1,0 +1,29 @@
+<div class="cp-form">
+  <label class="cp-field cp-field--block"><span>{{localize "CBR.Flashback.what"}}</span>
+    <input type="text" name="what" placeholder="{{localize 'CBR.Flashback.whatHint'}}"></label>
+  <fieldset class="cp-radios cp-radios--inline">
+    <legend>{{localize "CBR.Flashback.establish"}}</legend>
+    {{#each kinds}}<label class="cp-radio"><input type="radio" name="kind" value="{{key}}" {{checked checked}}> {{label}}</label>{{/each}}
+  </fieldset>
+  <div class="cp-form__row">
+    <label class="cp-field cp-field--grow"><span>{{localize "CBR.Flashback.name"}}</span><input type="text" name="name" placeholder="{{localize 'CBR.Flashback.nameHint'}}"></label>
+    <label class="cp-field cp-field--grow"><span>{{localize "CBR.Flashback.desc"}}</span><input type="text" name="desc"></label>
+  </div>
+  <fieldset class="cp-radios cp-radios--stack">
+    <legend>{{localize "CBR.Flashback.plausibility"}}</legend>
+    <label class="cp-radio"><input type="radio" name="cost" value="1" checked> <strong>1</strong> — {{localize "CBR.Flashback.standard"}}</label>
+    <label class="cp-radio"><input type="radio" name="cost" value="2"> <strong>2</strong> — {{localize "CBR.Flashback.elaborate"}}</label>
+    <label class="cp-radio"><input type="radio" name="cost" value="3"> <strong>3</strong> — {{localize "CBR.Flashback.veryElaborate"}}</label>
+  </fieldset>
+  <label class="cp-field cp-field--block"><span>{{localize "CBR.Flashback.drawback"}}</span>
+    <select name="drawback"><option value="">— {{localize "CBR.Drawback.none"}} —</option>{{#each drawbacks}}<option value="{{key}}">{{label}}</option>{{/each}}</select></label>
+  <div class="cp-form__row">
+    <label class="cp-field"><span>{{localize "CBR.Drawback.extraLoadN"}}</span><select name="extraLoad"><option value="1">1</option><option value="2">2</option></select></label>
+    <label class="cp-field cp-field--grow"><span>{{localize "CBR.Drawback.hunter"}}</span><input type="text" name="hunter" placeholder="{{localize 'CBR.Drawback.hunterHint'}}"></label>
+    <label class="cp-field cp-field--grow"><span>{{localize "CBR.Drawback.patron"}}</span><input type="text" name="patron"></label>
+  </div>
+  {{#if rookie}}<p class="cp-hint">{{localize "CBR.Rookie.flashbackNote"}}</p>{{/if}}
+  {{#if campaign}}<label class="cp-check"><input type="checkbox" name="permanent"> {{localize "CBR.Flashback.permanent"}}</label>{{/if}}
+  {{#if overloaded}}<p class="cp-hint cp-warn">{{localize "CBR.Stress.overloadedWarn"}}</p>{{/if}}
+  <p class="cp-summary" data-summary></p>
+</div>

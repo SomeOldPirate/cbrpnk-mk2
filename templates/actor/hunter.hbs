@@ -1,0 +1,101 @@
+<div class="cp-hunter-body">
+  <header class="cp-head cp-head--hunter">
+    <div class="cp-head__portrait">
+      <img src="{{actor.img}}" alt="{{actor.name}}" {{#if editable}}data-action="editImage" data-edit="img"{{/if}}>
+    </div>
+    <div class="cp-head__main">
+      <input class="cp-head__handle" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'CBR.Adversary.name'}}" {{#unless editable}}disabled{{/unless}}>
+      <div class="cp-head__row">
+        <label class="cp-field"><span>{{localize "CBR.Adversary.kind"}}</span>
+          <select name="system.kind" {{#unless editable}}disabled{{/unless}}>{{#each kinds}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+        <label class="cp-field cp-field--grow"><span>{{localize "CBR.Adversary.goal"}}</span>
+          <input type="text" name="system.goal" value="{{system.goal}}" {{#unless editable}}disabled{{/unless}}></label>
+      </div>
+      <div class="cp-head__row">
+        <label class="cp-field cp-field--grow"><span>{{localize "CBR.Adversary.approach"}}</span>
+          <input type="text" name="system.approach" value="{{system.approach}}" {{#unless editable}}disabled{{/unless}}></label>
+        <label class="cp-field cp-field--grow"><span>{{localize "CBR.Adversary.hunts"}}</span>
+          <input type="text" name="system.hunts" value="{{system.hunts}}" {{#unless editable}}disabled{{/unless}}></label>
+      </div>
+    </div>
+  </header>
+
+  <div class="cp-tiers">
+    {{#each tiers}}<a class="cp-tier cp-tier--{{key}}{{#if on}} is-on{{/if}}" {{#if ../editable}}data-action="setTier" data-key="{{key}}"{{/if}} data-tooltip="{{hint}}">{{label}}</a>{{/each}}
+    <span class="cp-tier-threat" data-tooltip="{{localize 'CBR.Adversary.threatTip'}}"><b>T</b>
+      {{#each threat}}<a class="cp-level-pip{{#if on}} is-on{{/if}}" {{#if ../editable}}data-action="setThreat" data-n="{{n}}"{{/if}}></a>{{/each}}
+      <small>{{threatLabel}}</small></span>
+  </div>
+  <p class="cp-hint">{{tierHint}}</p>
+  {{#if isGM}}
+  <div class="cp-moves cp-moves--hunter">
+    <button type="button" class="cp-move cp-move--main" data-action="act"><i class="fa-solid fa-bolt"></i> {{localize "CBR.Adversary.act"}}</button>
+    <button type="button" class="cp-move" data-action="post"><i class="fa-solid fa-comment"></i> {{localize "CBR.Adversary.post"}}</button>
+  </div>
+  {{/if}}
+
+  <div class="cp-cols cp-cols--two">
+    <div class="cp-col">
+      <div class="cp-bar">{{localize "CBR.Adversary.edges"}}
+        {{#if editable}}<a class="cp-bar__btn" data-action="listAdd" data-list="edges"><i class="fa-solid fa-plus"></i></a>{{/if}}</div>
+      <p class="cp-hint">{{localize "CBR.Adversary.edgesHint"}}</p>
+      <ul class="cp-list">
+        {{#each edges}}
+        <li class="cp-list__item"><i class="fa-solid fa-angles-up"></i>
+          <input type="text" data-edge="{{index}}" value="{{text}}" {{#unless ../editable}}disabled{{/unless}}>
+          {{#if ../editable}}<a class="cp-icon-btn" data-action="listRemove" data-list="edges" data-index="{{index}}"><i class="fa-solid fa-trash"></i></a>{{/if}}</li>
+        {{else}}<li class="cp-empty">—</li>
+        {{/each}}
+      </ul>
+
+      <div class="cp-bar cp-bar--sub">{{localize "CBR.Adversary.augmentation"}}</div>
+      <input type="text" name="system.augmentation.name" value="{{system.augmentation.name}}" placeholder="{{localize 'CBR.Aug.namePlaceholder'}}" {{#unless editable}}disabled{{/unless}}>
+      <input type="text" name="system.augmentation.desc" value="{{system.augmentation.desc}}" placeholder="{{localize 'CBR.Aug.descPlaceholder'}}" {{#unless editable}}disabled{{/unless}}>
+      <label class="cp-check cp-check--glitch"><input type="checkbox" name="system.augmentation.glitched" {{checked system.augmentation.glitched}} {{#unless editable}}disabled{{/unless}}> {{localize "CBR.Sheet.glitched"}}</label>
+
+      <div class="cp-bar cp-bar--sub">{{localize "CBR.Adversary.ability"}}</div>
+      <input type="text" name="system.ability.name" value="{{system.ability.name}}" placeholder="{{localize 'CBR.Adversary.abilityName'}}" {{#unless editable}}disabled{{/unless}}>
+      <input type="text" name="system.ability.desc" value="{{system.ability.desc}}" placeholder="{{localize 'CBR.Adversary.abilityDesc'}}" {{#unless editable}}disabled{{/unless}}>
+    </div>
+
+    <div class="cp-col">
+      <div class="cp-bar">{{localize "CBR.Track.plural"}}
+        {{#if editable}}<a class="cp-bar__btn" data-action="listAdd" data-list="tracks"><i class="fa-solid fa-plus"></i></a>{{/if}}</div>
+      {{#each tracks}}
+      <div class="cp-mini-track">
+        <div class="cp-mini-track__head">
+          <input type="text" data-list="tracks" data-index="{{index}}" data-prop="name" value="{{name}}" {{#unless ../editable}}disabled{{/unless}}>
+          <select data-list="tracks" data-index="{{index}}" data-prop="size" {{#unless ../editable}}disabled{{/unless}}>
+            {{#each ../sizes}}<option value="{{this}}" {{#if (eq this ../size)}}selected{{/if}}>{{this}}</option>{{/each}}
+          </select>
+          {{#if ../editable}}<a class="cp-icon-btn" data-action="listRemove" data-list="tracks" data-index="{{index}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+        </div>
+        <div class="cp-segs">{{#each segments}}<a class="cp-seg{{#if on}} is-on{{/if}}" {{#if ../../editable}}data-action="tick" data-index="{{../index}}" data-n="{{n}}"{{/if}}></a>{{/each}}</div>
+      </div>
+      {{else}}<p class="cp-empty">{{localize "CBR.Adversary.noTracks"}}</p>
+      {{/each}}
+
+      {{#if isOppressor}}
+      <div class="cp-bar cp-bar--sub">{{localize "CBR.Campaign.countermeasures"}}
+        {{#if editable}}<a class="cp-bar__btn" data-action="listAdd" data-list="countermeasures"><i class="fa-solid fa-plus"></i></a>{{/if}}</div>
+      <p class="cp-hint">{{localize "CBR.Campaign.countermeasuresHint"}}</p>
+      <ul class="cp-list">
+        {{#each countermeasures}}
+        <li class="cp-list__item{{#if overcome}} is-done{{/if}}">
+          <label class="cp-check"><input type="checkbox" data-list="countermeasures" data-index="{{index}}" data-prop="overcome" {{checked overcome}} {{#unless ../editable}}disabled{{/unless}}></label>
+          <input type="text" data-list="countermeasures" data-index="{{index}}" data-prop="name" value="{{name}}" {{#unless ../editable}}disabled{{/unless}}>
+          {{#if ../editable}}<a class="cp-icon-btn" data-action="listRemove" data-list="countermeasures" data-index="{{index}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+        </li>
+        {{/each}}
+      </ul>
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="cp-bar cp-bar--sub">{{localize "CBR.Adversary.description"}}</div>
+  {{formInput fields.description value=system.description enriched=enrichedDescription toggled=true editable=editable name="system.description"}}
+  {{#if isGM}}
+  <div class="cp-bar cp-bar--sub">{{localize "CBR.Sheet.gmNotes"}}</div>
+  {{formInput fields.notes value=system.notes enriched=enrichedNotes toggled=true editable=editable name="system.notes"}}
+  {{/if}}
+</div>

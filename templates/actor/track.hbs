@@ -1,0 +1,42 @@
+<div class="cp-track-body cp-track-body--{{system.kind}}">
+  <input class="cp-head__handle" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'CBR.Track.name'}}" {{#unless editable}}disabled{{/unless}}>
+  <div class="cp-head__row">
+    <label class="cp-field"><span>{{localize "CBR.Track.kind"}}</span>
+      <select name="system.type" {{#unless editable}}disabled{{/unless}}>{{#each kinds}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+    <label class="cp-field"><span>{{localize "CBR.Track.size"}}</span>
+      <select name="system.size" data-dtype="Number" {{#unless editable}}disabled{{/unless}}>{{#each sizes}}<option value="{{s}}" {{#if selected}}selected{{/if}}>{{s}}</option>{{/each}}</select></label>
+    <label class="cp-check"><input type="checkbox" name="system.pinned" {{checked system.pinned}} {{#unless editable}}disabled{{/unless}}> {{localize "CBR.Track.pinned"}}</label>
+    <label class="cp-check"><input type="checkbox" name="system.opposed" {{checked system.opposed}} {{#unless editable}}disabled{{/unless}}> {{localize "CBR.Track.opposed"}}</label>
+  </div>
+  <input type="text" name="system.desc" value="{{system.desc}}" placeholder="{{localize 'CBR.Track.descHint'}}" {{#unless editable}}disabled{{/unless}}>
+
+  <div class="cp-track{{#if system.full}} is-full{{/if}}">
+    <div class="cp-track__label">
+      {{#if system.opposed}}<span class="cp-track__side">{{localize "CBR.Track.runners"}}</span>{{/if}}
+      <input type="text" name="system.label" value="{{system.label}}" placeholder="{{localize 'CBR.Track.labelHint'}}" {{#unless editable}}disabled{{/unless}}>
+      <span class="cp-track__count">{{system.value}}/{{system.size}}</span>
+    </div>
+    <div class="cp-segs cp-segs--big">
+      {{#if editable}}<a class="cp-step" data-action="step" data-step="-1"><i class="fa-solid fa-minus"></i></a>{{/if}}
+      {{#each segments}}<a class="cp-seg{{#if on}} is-on{{/if}}" {{#if ../editable}}data-action="tick" data-n="{{n}}"{{/if}}></a>{{/each}}
+      {{#if editable}}<a class="cp-step" data-action="step" data-step="1"><i class="fa-solid fa-plus"></i></a>{{/if}}
+    </div>
+  </div>
+
+  {{#if system.opposed}}
+  <div class="cp-track cp-track--opp{{#if system.opposedFull}} is-full{{/if}}">
+    <div class="cp-track__label">
+      <span class="cp-track__side">{{localize "CBR.Track.opposition"}}</span>
+      <input type="text" name="system.opposedLabel" value="{{system.opposedLabel}}" placeholder="{{localize 'CBR.Track.labelHint'}}" {{#unless editable}}disabled{{/unless}}>
+      <select name="system.opposedSize" data-dtype="Number" {{#unless editable}}disabled{{/unless}}>{{#each sizes}}<option value="{{s}}" {{#if oppSelected}}selected{{/if}}>{{s}}</option>{{/each}}</select>
+      <span class="cp-track__count">{{system.opposedValue}}/{{system.opposedSize}}</span>
+    </div>
+    <div class="cp-segs cp-segs--big">
+      {{#if editable}}<a class="cp-step" data-action="step" data-side="opposition" data-step="-1"><i class="fa-solid fa-minus"></i></a>{{/if}}
+      {{#each opposedSegments}}<a class="cp-seg{{#if on}} is-on{{/if}}" {{#if ../editable}}data-action="tick" data-side="opposition" data-n="{{n}}"{{/if}}></a>{{/each}}
+      {{#if editable}}<a class="cp-step" data-action="step" data-side="opposition" data-step="1"><i class="fa-solid fa-plus"></i></a>{{/if}}
+    </div>
+  </div>
+  {{/if}}
+  <p class="cp-hint">{{localize "CBR.Track.hint"}}</p>
+</div>

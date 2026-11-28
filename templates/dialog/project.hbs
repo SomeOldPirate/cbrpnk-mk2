@@ -1,0 +1,11 @@
+<div class="cp-form">
+  {{#if tracks.length}}
+  <label class="cp-field cp-field--block"><span>{{localize "CBR.Downtime.existing"}}</span>
+    <select name="track"><option value="">— {{localize "CBR.Downtime.newProject"}} —</option>{{#each tracks}}<option value="{{id}}">{{name}} ({{value}}/{{size}})</option>{{/each}}</select></label>
+  {{/if}}
+  <div class="cp-form__row">
+    <label class="cp-field cp-field--grow"><span>{{localize "CBR.Downtime.projectName"}}</span><input type="text" name="name" placeholder="{{localize 'CBR.Downtime.projectHint'}}"></label>
+    <label class="cp-field"><span>{{localize "CBR.Track.size"}}</span><select name="size">{{#each sizes}}<option value="{{this}}">{{this}}</option>{{/each}}</select></label>
+  </div>
+  <p class="cp-hint">{{localize "CBR.Downtime.projectTicks"}}</p>
+</div>

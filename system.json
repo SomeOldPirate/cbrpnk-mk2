@@ -1,0 +1,82 @@
+{
+  "id": "cbrpnk-mk2",
+  "title": "CBR+PNK",
+  "description": "<p>CBR+PNK for Foundry VTT V14: cinematic cyberpunk one-shots forged in the dark. Runners with approaches, skills and expertise; glitch dice; Threat and Effect; push, assist, setup and group actions; resistance with special resistance and armour; flashbacks that bring in assets, augmentations and upgrades with drawbacks; Take a Breather; overload; harm with penalties; progress tracks and a Run Board; elite and skilled adversaries; the Angle Roll; the Rookie plugin and Long-Shot downtime.</p><p>CBR+PNK is by Emanoel Melo, published by Mythopoeia. It is based on Blades in the Dark by John Harper / One Seven Design, licensed under Creative Commons Attribution 3.0 Unported. Unofficial fan implementation.</p>",
+  "version": "3.1.0",
+  "url": "https://github.com/SomeOldPirate/cbrpnk-mk2",
+  "manifest": "https://github.com/SomeOldPirate/cbrpnk-mk2/releases/latest/download/system.json",
+  "download": "https://github.com/SomeOldPirate/cbrpnk-mk2/releases/download/v3.1.0/cbrpnk-mk2.zip",
+  "bugs": "https://github.com/SomeOldPirate/cbrpnk-mk2/issues",
+  "changelog": "https://github.com/SomeOldPirate/cbrpnk-mk2/blob/main/CHANGELOG.md",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.367"
+  },
+  "authors": [
+    {
+      "name": "Mark",
+      "flags": {}
+    }
+  ],
+  "readme": "README.md",
+  "license": "LICENSE.md",
+  "esmodules": [
+    "module/cbrpnk.mjs"
+  ],
+  "styles": [
+    "styles/cbrpnk.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "runner": {
+        "htmlFields": [
+          "notes"
+        ]
+      },
+      "hunter": {
+        "htmlFields": [
+          "description",
+          "notes"
+        ]
+      },
+      "track": {}
+    },
+    "Item": {
+      "item": {}
+    }
+  },
+  "media": [
+    {
+      "type": "setup",
+      "url": "systems/cbrpnk-mk2/assets/CBRPNK_splash.webp",
+      "thumbnail": "systems/cbrpnk-mk2/assets/CBRPNK_splash.webp"
+    }
+  ],
+  "background": "systems/cbrpnk-mk2/assets/CBRPNK_splash.webp",
+  "grid": {
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "stress",
+  "flags": {
+    "hotReload": {
+      "extensions": [
+        "css",
+        "hbs",
+        "json"
+      ],
+      "paths": [
+        "styles",
+        "templates",
+        "lang"
+      ]
+    }
+  }
+}

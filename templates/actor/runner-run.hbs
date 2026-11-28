@@ -1,0 +1,109 @@
+<section class="tab cp-run {{tab.cssClass}}" data-tab="{{tab.id}}" data-group="{{tab.group}}">
+  <div class="cp-cols">
+    {{!-- Approaches --}}
+    <div class="cp-col cp-col--approaches">
+      <div class="cp-bar">{{localize "CBR.Approach.plural"}} <small class="{{#if creation.approachOff}}is-off{{/if}}" data-tooltip="{{localize 'CBR.Sheet.creationApproach'}}">{{creation.approach}}/{{creation.approachMax}}</small></div>
+      {{#each approaches}}
+      <div class="cp-approach{{#if glitched}} is-glitched{{/if}}">
+        <div class="cp-approach__top">
+          <a class="cp-approach__name" data-action="roll" data-approach="{{key}}" data-tooltip="{{localize 'CBR.Sheet.rollWith' name=label}}">{{label}}</a>
+          <span class="cp-dice">{{#each dice}}<a class="cp-die-box{{#if on}} is-on{{/if}}" {{#if ../../editable}}data-action="setApproach" data-key="{{../key}}" data-n="{{n}}"{{/if}}><i class="fa-solid fa-plus"></i></a>{{/each}}</span>
+        </div>
+        <div class="cp-approach__hint">{{hint}}</div>
+        <a class="cp-glitch-toggle{{#if glitched}} is-on{{/if}}" {{#if ../editable}}data-action="toggleGlitch" data-key="{{key}}"{{/if}} data-tooltip="{{localize 'CBR.Sheet.glitchTip'}}">
+          <i class="fa-solid fa-bug"></i> {{#if glitched}}{{localize "CBR.Sheet.glitched"}} · {{flaw}}{{else}}{{flaw}}{{/if}}
+        </a>
+      </div>
+      {{/each}}
+    </div>
+
+    {{!-- Skills --}}
+    <div class="cp-col cp-col--skills">
+      <div class="cp-bar">{{localize "CBR.Skill.plural"}} <small class="{{#if creation.skillOff}}is-off{{/if}}" data-tooltip="{{localize 'CBR.Sheet.creationSkill'}}">{{creation.skill}}/{{creation.skillMax}}</small></div>
+      <p class="cp-hint">{{localize "CBR.Sheet.expertiseHint"}}</p>
+      <ul class="cp-skills">
+        {{#each skills}}
+        <li class="cp-skill{{#if weird}} is-weird{{/if}}">
+          <a class="cp-skill__name" data-action="roll" data-skill="{{key}}" data-tooltip="{{localize 'CBR.Sheet.rollWith' name=label}}">{{label}}</a>
+          <span class="cp-dice">{{#each dice}}<a class="cp-die-box{{#if on}} is-on{{/if}}" {{#if ../../editable}}data-action="setSkill" data-key="{{../key}}" data-n="{{n}}"{{/if}}><i class="fa-solid fa-plus"></i></a>{{/each}}</span>
+          <input class="cp-skill__expertise" type="text" name="system.skills.{{key}}.expertise" value="{{expertise}}" placeholder="{{suggestions}}" {{#unless ../editable}}disabled{{/unless}}>
+        </li>
+        {{/each}}
+        <li class="cp-skill cp-skill--custom">
+          <input class="cp-skill__label" type="text" name="system.customSkill.label" value="{{customSkill.label}}" placeholder="{{localize 'CBR.Skill.custom'}}" {{#unless editable}}disabled{{/unless}}>
+          <span class="cp-dice">{{#each customSkill.dice}}<a class="cp-die-box{{#if on}} is-on{{/if}}" {{#if ../editable}}data-action="setSkill" data-key="custom" data-n="{{n}}"{{/if}}><i class="fa-solid fa-plus"></i></a>{{/each}}</span>
+          <input class="cp-skill__expertise" type="text" name="system.customSkill.expertise" value="{{customSkill.expertise}}" placeholder="{{localize 'CBR.Skill.expertise'}}" {{#unless editable}}disabled{{/unless}}>
+        </li>
+      </ul>
+    </div>
+
+    {{!-- Harm, augmentations, resistance --}}
+    <div class="cp-col cp-col--body">
+      <div class="cp-bar">{{localize "CBR.Harm.label"}}
+        {{#if editable}}<a class="cp-bar__btn" data-action="takeHarm" data-tooltip="{{localize 'CBR.Harm.take'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}</div>
+      <div class="cp-harm">
+        {{#each harm}}
+        <div class="cp-harm__row cp-harm__row--{{level}}{{#if active}} is-active{{/if}}{{#if ignored}} is-ignored{{/if}}">
+          <span class="cp-harm__level">{{level}}</span>
+          <div class="cp-harm__slots">
+            {{#each slots}}
+            <span class="cp-harm__slot">
+              <input type="text" data-harm-level="{{../level}}" data-index="{{index}}" value="{{text}}" placeholder="{{../examples}}" {{#unless ../../editable}}disabled{{/unless}}>
+              {{#if text}}{{#if ../../editable}}<a class="cp-x" data-action="clearHarm" data-level="{{../level}}" data-index="{{index}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}{{/if}}
+            </span>
+            {{/each}}
+          </div>
+          <span class="cp-harm__penalty cp-harm__penalty--{{penalty}}" data-tooltip="{{penaltyLabel}}">
+            {{#if ignorable}}<a {{#if ../editable}}data-action="toggleIgnore" data-level="{{level}}"{{/if}} data-tooltip="{{localize 'CBR.Harm.ignoreTip'}}">{{penaltyLabel}}</a>{{else}}{{penaltyLabel}}{{/if}}
+          </span>
+        </div>
+        {{/each}}
+        <div class="cp-harm__row cp-harm__row--4{{#if system.dead}} is-active{{/if}}">
+          <span class="cp-harm__level"><i class="fa-solid fa-skull"></i></span>
+          <a class="cp-harm__die" {{#if editable}}data-action="toggleDead"{{/if}}>{{localize "CBR.Harm.timeToDie"}}</a>
+        </div>
+      </div>
+
+      <div class="cp-bar cp-bar--sub">{{localize "CBR.Aug.plural"}}
+        {{#if editable}}<a class="cp-bar__btn" data-action="listAdd" data-list="augmentations" data-tooltip="{{localize 'CBR.Aug.add'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}</div>
+      <p class="cp-hint">{{localize "CBR.Aug.hint"}}</p>
+      <ul class="cp-augs">
+        {{#each augmentations}}
+        <li class="cp-aug{{#if glitched}} is-glitched{{/if}}{{#if signature}} is-signature{{/if}}">
+          <div class="cp-aug__row">
+            <label class="cp-aug__sig" data-tooltip="{{localize 'CBR.Aug.signature'}}"><input type="checkbox" data-list="augmentations" data-index="{{index}}" data-prop="signature" {{checked signature}} {{#unless ../editable}}disabled{{/unless}}><i class="fa-solid fa-star"></i></label>
+            <input class="cp-aug__name" type="text" data-list="augmentations" data-index="{{index}}" data-prop="name" value="{{name}}" placeholder="{{localize 'CBR.Aug.namePlaceholder'}}" {{#unless ../editable}}disabled{{/unless}}>
+            <label class="cp-check cp-check--glitch"><input type="checkbox" data-list="augmentations" data-index="{{index}}" data-prop="glitched" {{checked glitched}} {{#unless ../editable}}disabled{{/unless}}> {{localize "CBR.Sheet.glitched"}}</label>
+            {{#if ../editable}}
+            <a class="cp-icon-btn" data-action="activateAug" data-index="{{index}}" data-tooltip="{{localize 'CBR.Aug.activateTip'}}"><i class="fa-solid fa-bolt"></i></a>
+            <a class="cp-icon-btn" data-action="listRemove" data-list="augmentations" data-index="{{index}}" data-tooltip="{{localize 'CBR.Sheet.remove'}}"><i class="fa-solid fa-trash"></i></a>
+            {{/if}}
+          </div>
+          <input class="cp-aug__desc" type="text" data-list="augmentations" data-index="{{index}}" data-prop="desc" value="{{desc}}" placeholder="{{localize 'CBR.Aug.descPlaceholder'}}" {{#unless ../editable}}disabled{{/unless}}>
+        </li>
+        {{else}}
+        <li class="cp-empty">{{localize "CBR.Aug.none"}}</li>
+        {{/each}}
+      </ul>
+
+      <div class="cp-bar cp-bar--sub">{{localize "CBR.Resist.armorBar"}}</div>
+      <div class="cp-defences">
+        <a class="cp-defence{{#if resist.special}} is-spent{{/if}}" {{#if editable}}data-action="toggleSpecial"{{/if}} data-tooltip="{{localize 'CBR.Resist.method.specialHint'}}">
+          <i class="cp-diamond{{#if resist.special}} is-on{{/if}}"></i> {{localize "CBR.Resist.special"}}{{#if resist.special}} · {{localize "CBR.Resist.spent"}}{{/if}}
+        </a>
+        <span class="cp-defence{{#unless resist.armor}} is-spent{{/unless}}">
+          <i class="fa-solid fa-vest"></i> {{localize "CBR.Gear.armor"}}: {{#if resist.armor}}{{localize "CBR.Resist.ready"}}{{else if resist.armorCrossed}}{{localize "CBR.Resist.spent"}}{{else}}{{localize "CBR.Resist.notCarried"}}{{/if}}
+          {{#if resist.heavy}} + {{localize "CBR.Gear.armorHeavy"}}{{/if}}
+        </span>
+      </div>
+      <p class="cp-hint">{{localize "CBR.Resist.sheetHint"}}</p>
+
+      {{#if campaign}}
+      <div class="cp-bar cp-bar--sub">{{localize "CBR.Downtime.label"}} <small>{{localize "CBR.Downtime.left" n=downtimeLeft}}</small></div>
+      <div class="cp-downtime">
+        {{#each downtime}}<button type="button" data-action="downtime" data-key="{{key}}" data-tooltip="{{hint}}" {{#unless ../downtimeLeft}}disabled{{/unless}}><i class="{{icon}}"></i> {{label}}</button>{{/each}}
+      </div>
+      {{/if}}
+    </div>
+  </div>
+</section>

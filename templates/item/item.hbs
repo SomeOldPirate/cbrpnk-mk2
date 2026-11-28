@@ -1,0 +1,12 @@
+<div class="cp-item-body">
+  <div class="cp-head__row">
+    <img class="cp-item__img" src="{{item.img}}" alt="" {{#if editable}}data-action="editImage" data-edit="img"{{/if}}>
+    <input class="cp-head__handle" type="text" name="name" value="{{item.name}}" {{#unless editable}}disabled{{/unless}}>
+  </div>
+  <div class="cp-head__row">
+    <label class="cp-field"><span>{{localize "CBR.Item.stack"}}</span><input type="number" name="system.stack" value="{{system.stack}}" min="0" {{#unless editable}}disabled{{/unless}}></label>
+    <label class="cp-field"><span>{{localize "CBR.Item.maxStack"}}</span><input type="number" name="system.maxStack" value="{{system.maxStack}}" min="0" {{#unless editable}}disabled{{/unless}}></label>
+  </div>
+  <label class="cp-field cp-field--block"><span>{{localize "CBR.Item.desc"}}</span>
+    <textarea name="system.desc" rows="5" {{#unless editable}}disabled{{/unless}}>{{system.desc}}</textarea></label>
+</div>
